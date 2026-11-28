@@ -35,6 +35,8 @@
 </script>
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-fill"></span></div>
+<div class="grain" aria-hidden="true"></div>
 <a class="skip" href="#shop">Skip to the glove</a>
 
 <div class="announce">
@@ -82,7 +84,10 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow" data-reveal><span class="pulse"></span> Static-lift glove · 437,000+ sold</p>
-        <h1 id="hero-title" data-hero-title>Fur, <em>lifted.</em><br />In one swipe.</h1>
+        <h1 id="hero-title" data-hero-title>
+          <span class="line"><span class="line-in">Fur, <em>lifted.</em></span></span>
+          <span class="line"><span class="line-in">In one swipe.</span></span>
+        </h1>
         <p class="lede" data-reveal>X Master is the reusable glove that pulls embedded pet hair out of sofas, car seats and clothes — then rinses clean in seconds. No sticky sheets. No refills. No vacuum.</p>
 
         <div class="hero-cta" data-reveal>
@@ -105,17 +110,27 @@
 
       <div class="hero-visual">
         <div class="hero-card" data-parallax="0.06">
-          <img src="assets/images/glove-black.jpg" alt="The X Master static-lift glove holding a clump of removed pet hair" width="1200" height="1200" fetchpriority="high" />
+          <img src="assets/images/glove-black.jpg" alt="The X Master static-lift glove holding a clump of removed pet hair" width="1200" height="1200" fetchpriority="high" data-clip />
           <span class="hero-card-tag">Patented 5 mm mesh</span>
         </div>
         <div class="sticker sticker-a" data-parallax="-0.14"><strong>0</strong> refills<span>ever</span></div>
         <div class="sticker sticker-b" data-parallax="0.1"><strong>30s</strong><span>whole sofa</span></div>
+        <div class="sticker sticker-c" data-parallax="-0.06">machine<br />washable</div>
         <div class="hero-chip" data-parallax="0.04"><span class="stars" aria-hidden="true">★★★★★</span> Pet parents rate it 4.7</div>
+        <div class="spin-badge" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <path id="spin-path" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
+            </defs>
+            <text><textPath href="#spin-path">X MASTER · STATIC LIFT · X MASTER · STATIC LIFT ·</textPath></text>
+          </svg>
+          <span class="spin-core">5<small>mm</small></span>
+        </div>
       </div>
     </div>
 
     <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
+      <div class="ticker-track" data-marquee>
         <span>As seen on</span><b>TikTok</b><i></i><b>Instagram</b><i></i><b>Facebook</b><i></i><b>YouTube</b><i></i><b>Pinterest</b><i></i>
         <span>As seen on</span><b>TikTok</b><i></i><b>Instagram</b><i></i><b>Facebook</b><i></i><b>YouTube</b><i></i><b>Pinterest</b><i></i>
       </div>
@@ -126,8 +141,8 @@
   <section class="pdp" id="shop" aria-labelledby="pdp-title">
     <div class="wrap pdp-grid">
       <div class="gallery" data-reveal>
-        <div class="gallery-main" id="gallery-frame">
-          <img id="gallery-main" src="assets/images/glove-black.jpg" alt="X Master glove in black, close-up of the static mesh" width="1200" height="1200" />
+        <div class="gallery-main arch-frame" id="gallery-frame">
+          <img id="gallery-main" src="assets/images/glove-black.jpg" alt="X Master glove in black, close-up of the static mesh" width="1200" height="1200" data-clip />
           <span class="gallery-badge">Best seller</span>
         </div>
         <div class="thumbs" role="group" aria-label="Product photos">
@@ -273,9 +288,10 @@
 
   <!-- VIDEO DEMO -->
   <section class="demo" id="demo" aria-labelledby="demo-title">
+    <div class="demo-word" aria-hidden="true"><span>fur lifted · in one swipe · fur lifted · in one swipe ·</span></div>
     <div class="wrap demo-grid">
       <div class="demo-media" data-reveal>
-        <div class="phone">
+        <div class="phone" data-clip data-tilt>
           <video id="demo-video" poster="assets/video/poster.jpg" preload="none" muted loop playsinline>
             <source src="assets/video/demo.mp4" type="video/mp4" />
           </video>
@@ -288,7 +304,7 @@
 
       <div class="demo-copy">
         <p class="eyebrow" data-reveal>Real homes, real fur</p>
-        <h2 id="demo-title" data-reveal>Ten seconds of fur, <em>gone.</em></h2>
+        <h2 id="demo-title" data-split>Ten seconds of fur, <em>gone.</em></h2>
         <p data-reveal>This is one pass across a sofa that had a dog on it all morning. No spray, no sheets, no vacuum — the mesh does the work and the hair comes off in clumps.</p>
         <dl class="demo-stats" data-reveal>
           <div><dt>10 sec</dt><dd>of unedited footage</dd></div>
@@ -302,15 +318,23 @@
     </div>
   </section>
 
+  <!-- MARQUEE DIVIDER -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-band-track" data-marquee>
+      <span>Fur, lifted</span><i></i><span class="outline">no refills</span><i></i><span>in one swipe</span><i></i><span class="outline">no sticky sheets</span><i></i>
+      <span>Fur, lifted</span><i></i><span class="outline">no refills</span><i></i><span>in one swipe</span><i></i><span class="outline">no sticky sheets</span><i></i>
+    </div>
+  </div>
+
   <!-- HOW IT WORKS -->
   <section class="steps" id="how" aria-labelledby="how-title">
     <div class="wrap steps-grid">
       <div class="steps-intro">
         <p class="eyebrow" data-reveal>How it works</p>
-        <h2 id="how-title" data-reveal>Slip on.<br />Swipe.<br /><em>Rinse.</em></h2>
+        <h2 id="how-title" data-split>Slip on.<br />Swipe.<br /><em>Rinse.</em></h2>
         <p data-reveal>Nothing to charge, mix or refill. The static charge that pins fur to fabric is the same thing the mesh reverses — so the hair lets go and clumps together.</p>
       </div>
-      <ol class="step-list">
+      <ol class="step-list" data-stack>
         <li class="step" data-step>
           <span class="step-n">01</span>
           <div>
@@ -336,12 +360,55 @@
     </div>
   </section>
 
+  <!-- ANATOMY -->
+  <section class="anatomy" id="anatomy" aria-labelledby="anatomy-title">
+    <div class="wrap anatomy-grid">
+      <div class="anatomy-copy">
+        <p class="eyebrow" data-reveal>Under the surface</p>
+        <h2 id="anatomy-title" data-split>Five millimetres.<br />Doing all the <em>work.</em></h2>
+        <p data-reveal>Four details make the difference: the depth of the mesh, the density of the grip, the stretch of the cuff, and a loop so it dries instead of festering.</p>
+        <ul class="anatomy-list" data-reveal>
+          <li><span>01</span><p><strong>5 mm mesh</strong> — deep enough to reach embedded fur, soft enough to skip the fabric.</p></li>
+          <li><span>02</span><p><strong>Reinforced palm</strong> — pressure without pushing hair deeper.</p></li>
+          <li><span>03</span><p><strong>Stretch cuff</strong> — one size range, no slipping mid-stroke.</p></li>
+          <li><span>04</span><p><strong>Hang loop</strong> — dries flat, ready for the next room.</p></li>
+        </ul>
+        <p class="anatomy-hint">Tap the dots to look closer</p>
+      </div>
+
+      <figure class="anatomy-figure" data-reveal>
+        <div class="anatomy-frame">
+          <div class="arch-frame anatomy-media">
+            <img src="assets/images/glove-black-plain.jpg" alt="The X Master glove laid flat, showing the mesh, palm and cuff" width="1200" height="1200" data-clip />
+          </div>
+          <button class="hotspot" type="button" style="--x: 40%; --y: 42%" aria-expanded="false" aria-label="5 mm static mesh">
+            <span class="dot"></span>
+            <span class="hotspot-pop"><strong>5 mm static mesh</strong>Grabs embedded fur in clumps — not just surface fluff.</span>
+          </button>
+          <button class="hotspot" type="button" style="--x: 60%; --y: 68%" aria-expanded="false" aria-label="Reinforced palm grip">
+            <span class="dot"></span>
+            <span class="hotspot-pop"><strong>Reinforced palm</strong>Lets you press hard without pushing hair back in.</span>
+          </button>
+          <button class="hotspot" type="button" style="--x: 38%; --y: 78%" aria-expanded="false" aria-label="Stretch cuff">
+            <span class="dot"></span>
+            <span class="hotspot-pop"><strong>Stretch cuff</strong>Stays put through short strokes on sofas and seats.</span>
+          </button>
+          <button class="hotspot" type="button" style="--x: 48%; --y: 55%" aria-expanded="false" aria-label="Hang loop">
+            <span class="dot"></span>
+            <span class="hotspot-pop"><strong>Hang loop</strong>Rinse, hang, dry flat. 1,000+ washes per glove.</span>
+          </button>
+        </div>
+        <figcaption>X Master glove · black · shown flat</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- WHY -->
   <section class="why" id="why" aria-labelledby="why-title">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow" data-reveal>Why X Master</p>
-        <h2 id="why-title" data-reveal>Built for homes that are 40% fur by volume.</h2>
+        <h2 id="why-title" data-split>Built for homes that are 40% fur by volume.</h2>
       </div>
 
       <div class="stat-row">
@@ -381,7 +448,7 @@
     <div class="wrap">
       <div class="section-head section-head-center">
         <p class="eyebrow" data-reveal>The honest comparison</p>
-        <h2 id="compare-title" data-reveal>Lint roller, vacuum or glove?</h2>
+        <h2 id="compare-title" data-split>Lint roller, vacuum or glove?</h2>
       </div>
       <div class="table-wrap" data-reveal>
         <table class="compare-table">
@@ -411,7 +478,7 @@
       <div class="reviews-head">
         <div>
           <p class="eyebrow" data-reveal>41,160 reviews</p>
-          <h2 id="reviews-title" data-reveal>Happy pets. Cleaner sofas.</h2>
+          <h2 id="reviews-title" data-split>Happy pets. Cleaner sofas.</h2>
         </div>
         <div class="score" data-reveal>
           <strong>4.7</strong>
@@ -447,7 +514,7 @@
     <div class="wrap ws-grid">
       <div class="ws-copy">
         <p class="eyebrow eyebrow-light" data-reveal>For stores &amp; groomers</p>
-        <h2 id="ws-title" data-reveal>Stock X Master in your shop.</h2>
+        <h2 id="ws-title" data-split>Stock X Master in your shop.</h2>
         <p data-reveal>Pet boutiques, groomers, vet clinics and online resellers: wholesale from 50 units, private label from 500, and custom packaging from 1,000. We ship worldwide and answer in one business day.</p>
         <ul class="ws-list" data-reveal>
           <li>MOQ 50 units · tiered pricing</li>
@@ -484,7 +551,7 @@
     <div class="wrap faq-grid">
       <div class="faq-intro">
         <p class="eyebrow" data-reveal>Good questions</p>
-        <h2 id="faq-title" data-reveal>Before you checkout</h2>
+        <h2 id="faq-title" data-split>Before you checkout</h2>
         <p data-reveal>Still unsure? Email <a href="mailto:hello@xmaster.pet">hello@xmaster.pet</a> — a real person answers within a day.</p>
       </div>
       <div class="faq-list">
@@ -502,6 +569,11 @@
 </main>
 
 <footer class="site-footer">
+  <div class="footer-marquee" aria-hidden="true">
+    <div class="footer-marquee-track" data-marquee="clone" data-marquee-speed="60">
+      <span>xmaster</span><span class="hollow">xmaster</span><span>xmaster</span><span class="hollow">xmaster</span><span>xmaster</span><span class="hollow">xmaster</span>
+    </div>
+  </div>
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand brand-light" href="#top" aria-label="X Master — home">

@@ -2892,3 +2892,609 @@ select:focus {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   Motion layer — Blaze/Wiggle-inspired sections
+   ========================================================================== */
+
+:root {
+  --sage: #E4EFE3;
+  --butter: #FBE7AE;
+  --petal: #F7D3DC;
+  --sky: #DCE9F6;
+  --warm: #F7C987;
+}
+
+/* Scroll progress + grain ------------------------------------------------ */
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.scroll-progress span {
+  display: block;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--lime-deep), var(--clay));
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hero line masks + rotating badge --------------------------------------- */
+
+.hero h1 .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.07em;
+  margin-bottom: -0.07em;
+}
+
+.hero h1 .line-in {
+  display: block;
+  will-change: transform;
+}
+
+.sticker-c {
+  left: -6%;
+  bottom: 23%;
+  transform: rotate(-4deg);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 34px -22px rgba(16, 35, 27, 0.55);
+}
+
+.spin-badge {
+  position: absolute;
+  top: -2%;
+  right: 3%;
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+  filter: drop-shadow(0 16px 24px rgba(16, 35, 27, 0.18));
+}
+
+.spin-badge svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spin-badge 22s linear infinite;
+}
+
+.spin-badge text {
+  font-family: var(--font-display);
+  font-size: 8.6px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  fill: var(--ink);
+  text-transform: uppercase;
+}
+
+.spin-core {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.spin-core small {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 10px 0 0 1px;
+}
+
+@keyframes spin-badge {
+  to { transform: rotate(360deg); }
+}
+
+/* Arch / masked media ---------------------------------------------------- */
+
+.arch-frame {
+  overflow: hidden;
+  border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 38% 38% var(--radius-lg) var(--radius-lg);
+  background: var(--surface);
+}
+
+.gallery-main.arch-frame {
+  border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 34% 34% var(--radius-lg) var(--radius-lg);
+}
+
+.gallery-main.arch-frame .gallery-badge {
+  top: auto;
+  left: 16px;
+  bottom: 16px;
+}
+
+/* Split headings --------------------------------------------------------- */
+
+.split .w {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Marquee divider -------------------------------------------------------- */
+
+.marquee-band {
+  overflow: hidden;
+  background: var(--lime);
+  border-top: 1px solid rgba(16, 35, 27, 0.12);
+  border-bottom: 1px solid rgba(16, 35, 27, 0.12);
+  padding: clamp(16px, 2.6vw, 30px) 0;
+}
+
+.marquee-band-track {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+  padding-left: clamp(20px, 3vw, 44px);
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.marquee-band-track span {
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 6.2vw, 4.9rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.marquee-band-track .outline {
+  color: transparent;
+  -webkit-text-stroke: 1.6px var(--ink);
+}
+
+.marquee-band-track i {
+  width: clamp(7px, 1vw, 12px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(16, 35, 27, 0.45);
+  flex: none;
+}
+
+.marquee-band-track i:nth-of-type(2n) {
+  background: var(--clay);
+}
+
+/* Demo background word --------------------------------------------------- */
+
+.demo-word {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 160%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+  opacity: 0.12;
+}
+
+.demo-word span {
+  display: inline-block;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 15vw, 13rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(237, 235, 224, 0.9);
+}
+
+.demo-grid {
+  z-index: 1;
+}
+
+/* Stacked step cards ----------------------------------------------------- */
+
+.steps-intro {
+  align-self: start;
+}
+
+@media (min-width: 961px) {
+  .steps-intro {
+    position: sticky;
+    top: 110px;
+  }
+}
+
+.step-list {
+  gap: 18px;
+}
+
+.step {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px 24px 96px;
+  box-shadow: 0 26px 50px -40px rgba(16, 35, 27, 0.5);
+  will-change: transform;
+}
+
+.step-n {
+  left: 24px;
+  top: 24px;
+  width: 50px;
+  height: 50px;
+}
+
+.step:first-child .step-n {
+  background: var(--lime);
+  border-color: var(--ink);
+}
+
+.step:not(:last-child)::before {
+  display: none;
+}
+
+.step h3 {
+  margin-top: 4px;
+}
+
+/* Anatomy band ----------------------------------------------------------- */
+
+.anatomy {
+  position: relative;
+  margin: 0 clamp(10px, 2.4vw, 26px);
+  padding: var(--section-y) clamp(16px, 4vw, 48px);
+  background: var(--sage);
+  border-radius: clamp(26px, 4vw, 46px);
+  scroll-margin-top: 90px;
+}
+
+.anatomy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  max-width: var(--wrap);
+  margin: 0 auto;
+}
+
+.anatomy-copy h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.02;
+  margin: 14px 0 18px;
+}
+
+.anatomy-copy > p {
+  max-width: 33em;
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.anatomy-copy em {
+  font-style: normal;
+  background: linear-gradient(transparent 62%, var(--butter) 62%, var(--butter) 94%, transparent 94%);
+  padding: 0 0.04em;
+}
+
+.anatomy-list {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+.anatomy-list li {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(16, 35, 27, 0.13);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.anatomy-list li:last-child {
+  border-bottom: 1px solid rgba(16, 35, 27, 0.13);
+}
+
+.anatomy-list span {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--clay);
+  padding-top: 2px;
+}
+
+.anatomy-list strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.anatomy-hint {
+  margin: 18px 0 0 !important;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.anatomy-figure {
+  margin: 0;
+  position: relative;
+}
+
+.anatomy-frame {
+  position: relative;
+}
+
+.anatomy-media {
+  aspect-ratio: 1;
+  border-radius: 50% 50% 28px 28px / 30% 30% 28px 28px;
+  border: 1px solid rgba(16, 35, 27, 0.1);
+  box-shadow: 0 44px 80px -52px rgba(16, 35, 27, 0.55);
+}
+
+.anatomy-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.anatomy-figure figcaption {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hotspot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  z-index: 2;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hotspot .dot {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid #fff;
+  box-shadow: 0 8px 18px rgba(16, 35, 27, 0.35);
+  transition: transform var(--duration-fast) var(--ease), background var(--duration-fast);
+}
+
+.hotspot .dot::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 1px solid rgba(16, 35, 27, 0.4);
+  animation: hotspot-pulse 2.8s ease-out infinite;
+}
+
+.hotspot:hover .dot,
+.hotspot[aria-expanded="true"] .dot {
+  transform: scale(1.12);
+  background: var(--clay);
+}
+
+.hotspot-pop {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 16px);
+  width: 200px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: #F2EFE5;
+  font-size: 11.5px;
+  line-height: 1.45;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 8px);
+  transition: opacity var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease), visibility var(--duration-fast);
+  box-shadow: 0 22px 40px -22px rgba(16, 35, 27, 0.8);
+  pointer-events: none;
+}
+
+.hotspot-pop strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12px;
+  color: var(--lime);
+}
+
+.hotspot.is-open .hotspot-pop {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+@keyframes hotspot-pulse {
+  0% { transform: scale(0.85); opacity: 0.9; }
+  70% { transform: scale(1.5); opacity: 0; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Footer wordmark marquee ------------------------------------------------ */
+
+.footer-marquee {
+  overflow: hidden;
+  padding: 0 0 clamp(10px, 2vw, 22px);
+  margin-bottom: 34px;
+}
+
+.footer-marquee-track {
+  display: inline-flex;
+  align-items: baseline;
+  gap: clamp(18px, 3vw, 40px);
+  padding-left: clamp(18px, 3vw, 40px);
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.footer-marquee-track span {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 12vw, 10rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.82;
+  color: #F8F5EC;
+}
+
+.footer-marquee-track .hollow {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(248, 245, 236, 0.55);
+}
+
+/* Micro-interactions ----------------------------------------------------- */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(216, 242, 107, 0.45);
+  transform: scale(0);
+  pointer-events: none;
+  animation: ripple 0.6s ease-out forwards;
+}
+
+.btn-ghost .ripple {
+  background: rgba(16, 35, 27, 0.12);
+}
+
+@keyframes ripple {
+  to { transform: scale(1); opacity: 0; }
+}
+
+/* JS-driven marquees: stop the CSS fallback animation */
+.marquee-live {
+  animation: none !important;
+}
+
+/* Small screens ---------------------------------------------------------- */
+
+@media (max-width: 960px) {
+  .anatomy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .anatomy-figure {
+    max-width: 520px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .sticker-c {
+    left: 0;
+    bottom: 26%;
+  }
+
+  .spin-badge {
+    width: 92px;
+    height: 92px;
+    top: -3%;
+    right: 1%;
+  }
+
+  .spin-core {
+    width: 52px;
+    height: 52px;
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 620px) {
+  .sticker-c {
+    display: none;
+  }
+
+  .marquee-band-track span {
+    font-size: 2.1rem;
+  }
+
+  .step {
+    padding: 20px 18px 20px 18px;
+  }
+
+  .step-n {
+    position: static;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 12px;
+  }
+
+  .step h3 {
+    margin-top: 0;
+  }
+
+  .anatomy {
+    margin: 0 8px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .hotspot-pop {
+    width: 168px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin-badge svg,
+  .hotspot .dot::after {
+    animation: none;
+  }
+
+  .marquee-band-track,
+  .footer-marquee-track {
+    transform: none !important;
+  }
+}
+
+.anatomy-list p {
+  margin: 0;
+}
