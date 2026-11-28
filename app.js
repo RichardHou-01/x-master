@@ -699,6 +699,47 @@
       window.addEventListener('resize', update);
     }
 
+    // Review rail: arrows + drag
+    $$('[data-rail]').forEach((rail) => {
+      const track = rail.querySelector('[data-rail-track]');
+      if (!track) return;
+      const step = () => {
+        const card = track.querySelector('.review');
+        return (card ? card.getBoundingClientRect().width : 300) + 16;
+      };
+      const prev = rail.querySelector('[data-rail-prev]');
+      const next = rail.querySelector('[data-rail-next]');
+      if (prev) prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+      if (next) next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+
+      let dragging = false;
+      let startX = 0;
+      let startLeft = 0;
+      track.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'touch') return;
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        dragging = true;
+        startX = event.clientX;
+        startLeft = track.scrollLeft;
+        track.classList.add('is-dragging');
+      });
+      track.addEventListener('pointermove', (event) => {
+        if (!dragging) return;
+        event.preventDefault();
+        track.scrollLeft = startLeft - (event.clientX - startX);
+      });
+      const stop = () => {
+        dragging = false;
+        track.classList.remove('is-dragging');
+      };
+      track.addEventListener('pointerup', stop);
+      track.addEventListener('pointercancel', stop);
+      track.addEventListener('pointerleave', stop);
+      track.addEventListener('click', (event) => {
+        if (Math.abs(track.scrollLeft - startLeft) > 8) event.preventDefault();
+      }, true);
+    });
+
     const hotspots = $$('.hotspot');
     if (!hotspots.length) return;
     let touched = false;
@@ -783,7 +824,8 @@
       )
       .from('.sticker', { opacity: 0, duration: 0.7, stagger: 0.12 }, 0.9)
       .from('.spin-badge', { opacity: 0, scale: 0.55, rotate: -40, duration: 0.9, ease: 'back.out(2)' }, 0.95)
-      .from('.hero-chip', { opacity: 0, y: 10, duration: 0.6 }, 1.05);
+      .from('.hero-photo', { opacity: 0, scale: 0.9, rotate: -11, duration: 0.9, ease: 'back.out(1.6)' }, 0.85)
+      .from('.hero-doodle', { opacity: 0, scale: 0.3, duration: 0.7, stagger: 0.1, ease: 'back.out(2)' }, 1.1);
 
     if (!hasST) return;
 

@@ -13,7 +13,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
 <script type="application/ld+json">
 {
@@ -37,6 +37,69 @@
 <body>
 <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-fill"></span></div>
 <div class="grain" aria-hidden="true"></div>
+
+<svg class="doodle-sprite" aria-hidden="true" focusable="false">
+  <symbol id="d-paw" viewBox="0 0 48 48">
+    <g fill="currentColor">
+      <ellipse cx="11" cy="18" rx="5" ry="6.6" transform="rotate(-20 11 18)"/>
+      <ellipse cx="23" cy="12" rx="5" ry="7"/>
+      <ellipse cx="36" cy="17" rx="5" ry="6.6" transform="rotate(20 36 17)"/>
+      <path d="M24 22c7.4 0 12.4 6 11.3 12.2C34.2 40.2 29.5 42 24 42s-10.2-1.8-11.3-7.8C11.6 28 16.6 22 24 22z"/>
+    </g>
+  </symbol>
+  <symbol id="d-tuft" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <path d="M15 38c-3.4-6 .6-12.4 6-14.4-1.6-6.2 4.6-11 10.6-8.8 3-5 11-3.8 12 2.2 6-.8 9.8 5.2 6.8 10.2 4.8 4 3 11-2 12 1 6-5 9.8-10 7.8-3.6 5-10.8 3.2-12-2-5.8.8-9.4-3.2-11.4-7Z"/>
+      <path d="M23 24c3 4 3 9 0 14M33 22c-3 5-3 11 1 15M18 31h26"/>
+    </g>
+  </symbol>
+  <symbol id="d-spark" viewBox="0 0 32 32">
+    <path d="M16 1c1.6 8.4 6 12.8 14.4 14.4C22 17 17.6 21.4 16 29.8 14.4 21.4 10 17 1.6 15.4 10 13.8 14.4 9.4 16 1Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="d-squiggle" viewBox="0 0 160 24">
+    <path d="M2 14c8-10 16-10 24 0s16 10 24 0 16-10 24 0 16 10 24 0 16-10 24 0 16 10 24 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="d-arrow" viewBox="0 0 100 64">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 14c24-9 52-7 75 12"/>
+      <path d="M80 26 96 28 90 45"/>
+    </g>
+  </symbol>
+  <symbol id="d-sofa" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8" y="30" width="48" height="15" rx="5"/>
+      <path d="M8 37v-8a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v8"/>
+      <path d="M15 45v7M49 45v7"/>
+      <path d="M24 23v-4M32 23v-4M40 23v-4"/>
+    </g>
+  </symbol>
+  <symbol id="d-car" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 42V21a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v21"/>
+      <path d="M19 37h22a7 7 0 0 1 7 7v6H19"/>
+      <path d="M10 50h44"/>
+      <circle cx="13" cy="40" r="3.4"/>
+    </g>
+  </symbol>
+  <symbol id="d-bed" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 44V27M9 36h46v8"/>
+      <path d="M55 44v-8a4 4 0 0 0-4-4H30"/>
+      <rect x="13" y="25" width="15" height="9" rx="3.5"/>
+      <path d="M9 44v7M55 44v7"/>
+    </g>
+  </symbol>
+  <symbol id="d-coat" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 13a3.4 3.4 0 1 1 3.4 3.4H32"/>
+      <path d="M32 20 16 27l-3 8 6 3v17h26V38l6-3-3-8-16-7Z"/>
+      <path d="M32 20v35"/>
+    </g>
+  </symbol>
+  <symbol id="d-blob" viewBox="0 0 100 100">
+    <path d="M50 6c9 0 12 9 20 12s16-5 21 3-4 14-3 22 8 13 3 21-15 5-21 12-9 18-20 18-14-11-22-16-18 2-22-6 5-15 4-23-9-14-3-21 15-3 21-10S41 6 50 6Z" fill="none" stroke="currentColor" stroke-width="2.4"/>
+  </symbol>
+</svg>
 <a class="skip" href="#shop">Skip to the glove</a>
 
 <div class="announce">
@@ -109,14 +172,23 @@
       </div>
 
       <div class="hero-visual">
+        <div class="hero-paw-field" aria-hidden="true"></div>
+        <svg class="doodle hero-doodle hero-doodle-spark" viewBox="0 0 32 32" aria-hidden="true"><use href="#d-spark" /></svg>
+        <svg class="doodle hero-doodle hero-doodle-tuft" viewBox="0 0 64 64" aria-hidden="true"><use href="#d-tuft" /></svg>
+
         <div class="hero-card" data-parallax="0.06">
           <img src="assets/images/glove-black.jpg" alt="The X Master static-lift glove holding a clump of removed pet hair" width="1200" height="1200" fetchpriority="high" data-clip />
-          <span class="hero-card-tag">Patented 5 mm mesh</span>
         </div>
+
+        <figure class="hero-photo" data-parallax="-0.08">
+          <span class="tape" aria-hidden="true"></span>
+          <img src="assets/images/lifestyle.jpg" alt="The glove lifting a clump of fur from a black fabric sofa" width="1200" height="900" loading="lazy" />
+          <figcaption>one pass · 30 seconds</figcaption>
+        </figure>
+
         <div class="sticker sticker-a" data-parallax="-0.14"><strong>0</strong> refills<span>ever</span></div>
         <div class="sticker sticker-b" data-parallax="0.1"><strong>30s</strong><span>whole sofa</span></div>
         <div class="sticker sticker-c" data-parallax="-0.06">machine<br />washable</div>
-        <div class="hero-chip" data-parallax="0.04"><span class="stars" aria-hidden="true">★★★★★</span> Pet parents rate it 4.7</div>
         <div class="spin-badge" aria-hidden="true">
           <svg viewBox="0 0 120 120">
             <defs>
@@ -360,10 +432,53 @@
     </div>
   </section>
 
+  <!-- WHERE IT WORKS -->
+  <section class="places" id="places" aria-labelledby="places-title">
+    <div class="wrap">
+      <div class="places-head">
+        <div>
+          <p class="eyebrow" data-reveal>Where it earns its keep</p>
+          <h2 id="places-title" data-split>Fur doesn't stay in <em>one place.</em></h2>
+        </div>
+        <p class="places-lede" data-reveal>So neither does the glove. It reaches the corners a vacuum can't and keeps going where a lint roller gives up — one tool, four battlegrounds.</p>
+      </div>
+
+      <div class="places-grid">
+        <article class="place-card" data-reveal>
+          <span class="place-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#d-sofa" /></svg></span>
+          <h3>Sofas &amp; cushions</h3>
+          <p>Short strokes across the weave pull out the fur that has been matted in for weeks — not just the loose top layer.</p>
+          <span class="place-tag">30 sec per seat</span>
+        </article>
+        <article class="place-card" data-reveal>
+          <span class="place-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#d-car" /></svg></span>
+          <h3>Car seats</h3>
+          <p>Grey seats go back to black. The glove works dry, so there is no wet patch to sit on afterwards.</p>
+          <span class="place-tag">2 min per row</span>
+        </article>
+        <article class="place-card" data-reveal>
+          <span class="place-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#d-bed" /></svg></span>
+          <h3>Beds &amp; blankets</h3>
+          <p>Lift the sleeping-spot fur without dragging bedding to the machine — or waking the cat that owns it.</p>
+          <span class="place-tag">Rinse &amp; reuse</span>
+        </article>
+        <article class="place-card" data-reveal>
+          <span class="place-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#d-coat" /></svg></span>
+          <h3>Coats &amp; carriers</h3>
+          <p>Safe on cashmere, denim and padded nylon. Short passes on the sleeve are enough to clear a walk home.</p>
+          <span class="place-tag">Delicate-safe</span>
+        </article>
+      </div>
+    </div>
+    <svg class="doodle places-squiggle" viewBox="0 0 160 24" aria-hidden="true"><use href="#d-squiggle" /></svg>
+    <svg class="doodle places-paw" viewBox="0 0 48 48" aria-hidden="true"><use href="#d-paw" /></svg>
+  </section>
+
   <!-- ANATOMY -->
   <section class="anatomy" id="anatomy" aria-labelledby="anatomy-title">
     <div class="wrap anatomy-grid">
       <div class="anatomy-copy">
+        <svg class="doodle anatomy-doodle" viewBox="0 0 64 64" aria-hidden="true"><use href="#d-tuft" /></svg>
         <p class="eyebrow" data-reveal>Under the surface</p>
         <h2 id="anatomy-title" data-split>Five millimetres.<br />Doing all the <em>work.</em></h2>
         <p data-reveal>Four details make the difference: the depth of the mesh, the density of the grip, the stretch of the cuff, and a loop so it dries instead of festering.</p>
@@ -397,6 +512,7 @@
             <span class="dot"></span>
             <span class="hotspot-pop"><strong>Hang loop</strong>Rinse, hang, dry flat. 1,000+ washes per glove.</span>
           </button>
+          <span class="anatomy-stamp" aria-hidden="true">5 mm<br />mesh</span>
         </div>
         <figcaption>X Master glove · black · shown flat</figcaption>
       </figure>
@@ -474,6 +590,7 @@
 
   <!-- REVIEWS -->
   <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="band-paws" aria-hidden="true"></div>
     <div class="wrap">
       <div class="reviews-head">
         <div>
@@ -489,22 +606,45 @@
         </div>
       </div>
 
-      <div class="review-grid">
-        <figure class="review" data-reveal>
-          <span class="stars" aria-hidden="true">★★★★★</span>
-          <blockquote>“I have two huskies and a cream sofa. This took the fur off in one pass — I filled a cereal bowl with it. Genuinely the first thing that has worked.”</blockquote>
-          <figcaption><span class="avatar">DR</span><span><strong>Dana R.</strong><em>Verified buyer · Colorado</em></span></figcaption>
-        </figure>
-        <figure class="review" data-reveal>
-          <span class="stars" aria-hidden="true">★★★★★</span>
-          <blockquote>“Bought it for the car. My seats were grey with black dog hair, now they're black again. Two minutes and my hands didn't get covered in sticky tape.”</blockquote>
-          <figcaption><span class="avatar">PM</span><span><strong>Priya M.</strong><em>Verified buyer · London</em></span></figcaption>
-        </figure>
-        <figure class="review" data-reveal>
-          <span class="stars" aria-hidden="true">★★★★★</span>
-          <blockquote>“I was sceptical at $9 but it's saved me a fortune in rollers. Rinses clean, dries overnight, and the cat sleeps in the exact spot I just cleaned.”</blockquote>
-          <figcaption><span class="avatar">JK</span><span><strong>Jonas K.</strong><em>Verified buyer · Berlin</em></span></figcaption>
-        </figure>
+      <div class="review-rail" data-rail>
+        <div class="review-track" data-rail-track>
+          <figure class="review" data-reveal>
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <blockquote>“I have two huskies and a cream sofa. This took the fur off in one pass — I filled a cereal bowl with it. Genuinely the first thing that has worked.”</blockquote>
+            <figcaption><span class="avatar">DR</span><span><strong>Dana R.</strong><em>Verified buyer · Colorado</em></span></figcaption>
+          </figure>
+          <figure class="review" data-reveal>
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <blockquote>“Bought it for the car. My seats were grey with black dog hair, now they're black again. Two minutes and my hands didn't get covered in sticky tape.”</blockquote>
+            <figcaption><span class="avatar">PM</span><span><strong>Priya M.</strong><em>Verified buyer · London</em></span></figcaption>
+          </figure>
+          <figure class="review" data-reveal>
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <blockquote>“I was sceptical at $9 but it's saved me a fortune in rollers. Rinses clean, dries overnight, and the cat sleeps in the exact spot I just cleaned.”</blockquote>
+            <figcaption><span class="avatar">JK</span><span><strong>Jonas K.</strong><em>Verified buyer · Berlin</em></span></figcaption>
+          </figure>
+          <figure class="review" data-reveal>
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <blockquote>“Three cats, one velvet headboard. Everything else just pushed the hair around. This one grabbed it and held on until I rinsed it off.”</blockquote>
+            <figcaption><span class="avatar">MT</span><span><strong>Maya T.</strong><em>Verified buyer · Toronto</em></span></figcaption>
+          </figure>
+          <figure class="review" data-reveal>
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <blockquote>“The bit I didn't expect: it works on the stair runner. Nine steps, one glove, no plug, nothing to buy again. It just hangs by the door now.”</blockquote>
+            <figcaption><span class="avatar">SO</span><span><strong>Sam O.</strong><em>Verified buyer · Austin</em></span></figcaption>
+          </figure>
+        </div>
+        <div class="rail-foot">
+          <span class="rail-hint"><svg class="doodle" viewBox="0 0 100 64" aria-hidden="true"><use href="#d-arrow" /></svg> drag or use the arrows</span>
+          <div class="rail-nav">
+            <button class="rail-btn" type="button" data-rail-prev aria-label="Previous reviews">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+            </button>
+            <button class="rail-btn" type="button" data-rail-next aria-label="Next reviews">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -521,6 +661,7 @@
           <li>Private label &amp; OEM packaging</li>
           <li>Ships from our warehouse in 3–7 days</li>
         </ul>
+        <svg class="doodle ws-doodle" viewBox="0 0 48 48" aria-hidden="true"><use href="#d-paw" /></svg>
       </div>
 
       <form class="ws-form" id="wholesale-form" data-reveal>
@@ -582,6 +723,7 @@
       </a>
       <p>Static-lift pet hair tools, made for homes that are 40% fur by volume.</p>
       <a class="footer-mail" href="mailto:hello@xmaster.pet">hello@xmaster.pet</a>
+      <svg class="doodle footer-doodle" viewBox="0 0 64 64" aria-hidden="true"><use href="#d-tuft" /></svg>
     </div>
     <div class="footer-col">
       <h3>Shop</h3>
